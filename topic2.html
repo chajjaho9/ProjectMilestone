@@ -13,6 +13,11 @@
         <p>From HTTP/0.9 to HTTP/3 and QUIC</p>
     </header>
 
+    <!-- Collapsible mobile navigation toggle button -->
+    <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Toggle navigation menu">
+        &#9776; Menu
+    </button>
+
     <nav id="main-nav">
         <a href="index.html" class="nav-link">Home</a>
         <a href="topic1.html" class="nav-link">Foundational Architecture</a>
@@ -23,35 +28,85 @@
         <a href="about.html" class="nav-link">About Me</a>
     </nav>
 
-    <div class="container">
+    <main class="container">
         <h2>Milestones in Protocol Development</h2>
+        <p>As web pages evolved from simple text documents into rich multimedia and mobile applications, HTTP underwent five major architectural revisions to reduce latency and improve throughput.</p>
+
+        <!-- Responsive CSS Grid: 1 column on mobile, 2 on tablet, 3 on desktop -->
         <div class="card-grid">
             <div class="card">
                 <h3>HTTP/0.9 (1991)</h3>
-                <p>The one-line protocol. Supported only the GET method with no headers or status codes, transferring raw HTML over single-use TCP connections.</p>
+                <p>Known as the "one-line protocol." Supported only the <code>GET</code> method with no headers, status codes, or MIME types, transferring raw HTML over single-use TCP connections.</p>
             </div>
             <div class="card">
                 <h3>HTTP/1.0 (1996)</h3>
-                <p>Introduced status codes, content-type headers, versioning strings, and basic caching directives, requiring new TCP handshakes per file.</p>
+                <p>Introduced status codes (200, 404), <code>Content-Type</code> headers for images and stylesheets, versioning strings, and basic caching, though it required a new TCP handshake per file.</p>
             </div>
             <div class="card">
                 <h3>HTTP/1.1 (1997)</h3>
-                <p>Formalized in RFC 2068, adding persistent keep-alive connections, Host headers for virtual hosting, and advanced caching.</p>
+                <p>Formalized in RFC 2068 (and RFC 9112), adding persistent keep-alive connections, mandatory <code>Host</code> headers for virtual hosting, chunked transfer encoding, and advanced cache control.</p>
             </div>
             <div class="card">
                 <h3>HTTP/2 (2015)</h3>
-                <p>Standardized in RFC 7540, introducing binary framing, request multiplexing over a single TCP socket, and HPACK header compression.</p>
+                <p>Standardized in RFC 7540, replacing plaintext with binary framing, enabling concurrent request multiplexing over a single TCP socket, and adding HPACK header compression.</p>
             </div>
             <div class="card">
-                <h3>HTTP/3 & QUIC</h3>
-                <p>Shifts the transport layer from TCP to UDP, eliminating head-of-line blocking and providing instant 0-RTT connection establishment.</p>
+                <h3>HTTP/3 &amp; QUIC (2022)</h3>
+                <p>Standardized in RFC 9114, shifting the transport layer from TCP to UDP via QUIC. Eliminates transport-level head-of-line blocking, integrates TLS 1.3, and supports 0-RTT resumption.</p>
             </div>
         </div>
-    </div>
+
+        <h3>Protocol Version Comparison</h3>
+        <div class="table-responsive">
+            <table class="content-table">
+                <thead>
+                    <tr>
+                        <th>Version</th>
+                        <th>Transport Layer</th>
+                        <th>Wire Format</th>
+                        <th>Concurrency &amp; Key Innovation</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>HTTP/0.9</strong></td>
+                        <td>TCP (single-use)</td>
+                        <td>Plaintext</td>
+                        <td>One request per connection; HTML responses only.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>HTTP/1.0</strong></td>
+                        <td>TCP (short-lived)</td>
+                        <td>Plaintext</td>
+                        <td>Added headers, status codes, and non-HTML media support.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>HTTP/1.1</strong></td>
+                        <td>TCP (keep-alive)</td>
+                        <td>Plaintext</td>
+                        <td>Connection reuse, <code>Host</code> headers, and pipelining.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>HTTP/2</strong></td>
+                        <td>TCP + TLS</td>
+                        <td>Binary Framing</td>
+                        <td>Full stream multiplexing and HPACK header compression.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>HTTP/3</strong></td>
+                        <td>UDP (QUIC + TLS 1.3)</td>
+                        <td>Binary Framing</td>
+                        <td>Independent streams without TCP head-of-line blocking; connection migration on mobile networks.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
 
     <footer>
-        <p>IT 3203 Class Project | <a href="https://ksuweb.github.io/IT3203/" target="_blank" style="color: #64b5f6; text-decoration: underline;">Course Website</a></p>
+        <p>IT 3203 Class Project | <a href="https://ksuweb.github.io/IT3203/" target="_blank" rel="noopener noreferrer">Course Website</a></p>
     </footer>
 
+    <script src="script.js"></script>
 </body>
 </html>
