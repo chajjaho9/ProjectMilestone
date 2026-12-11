@@ -9,9 +9,14 @@
 <body>
 
     <header>
-        <h1 id="site-title">References & Resources</h1>
-        <p>Recommended reading list and documentation</p>
+        <h1 id="site-title">References &amp; Resources</h1>
+        <p>Recommended reading list, specifications, and documentation</p>
     </header>
+
+    <!-- Mobile menu toggle button (controlled by external JS on smaller viewports) -->
+    <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Toggle navigation menu">
+        &#9776; Menu
+    </button>
 
     <nav id="main-nav">
         <a href="index.html" class="nav-link">Home</a>
@@ -23,20 +28,56 @@
         <a href="about.html" class="nav-link">About Me</a>
     </nav>
 
-    <div class="container">
+    <main class="container">
         <h2>Project Sources and Learning Materials</h2>
-        <ul>
-            <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Evolution_of_HTTP" target="_blank" style="color: #2980b9;">MDN Web Docs: Evolution of HTTP</a></li>
-            <li><a href="https://blog.cloudflare.com/http-3-from-root-to-tip/" target="_blank" style="color: #2980b9;">Cloudflare Learning: HTTP/3: From root to tip</a></li>
-            <li><a href="https://www.debugbear.com/blog/http3-quic-protocol-guide" target="_blank" style="color: #2980b9;">DebugBear: The ultimate guide to HTTP/3 and QUIC</a></li>
-            <li><a href="https://datatracker.ietf.org/doc/html/rfc9110" target="_blank" style="color: #2980b9;">IETF RFC 9110: HTTP Semantics</a></li>
-            <li><a href="https://datatracker.ietf.org/doc/html/rfc9114" target="_blank" style="color: #2980b9;">IETF RFC 9114: HTTP/3 Specification</a></li>
+        <ul class="resource-list">
+            <li>
+                <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Evolution_of_HTTP" target="_blank" rel="noopener noreferrer">MDN Web Docs: Evolution of HTTP</a>
+                <p>Overview of HTTP versions from 0.9 through HTTP/3, highlighting connection reuse, multiplexing, and protocol efficiency.</p>
+            </li>
+            <li>
+                <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview" target="_blank" rel="noopener noreferrer">MDN Web Docs: An Overview of HTTP</a>
+                <p>Explains client-server roles, statelessness, headers, cookies, caching, and session management.</p>
+            </li>
+            <li>
+                <a href="https://blog.cloudflare.com/http-3-from-root-to-tip/" target="_blank" rel="noopener noreferrer">Cloudflare Learning: HTTP/3: From Root to Tip</a>
+                <p>Practical breakdown of QUIC over UDP, 0-RTT handshakes, connection migration, and transport-level head-of-line blocking fixes.</p>
+            </li>
+            <li>
+                <a href="https://www.debugbear.com/blog/http3-quic-protocol-guide" target="_blank" rel="noopener noreferrer">DebugBear: The Ultimate Guide to HTTP/3 and QUIC</a>
+                <p>Compares HTTP/1.1, HTTP/2, and HTTP/3 performance characteristics, packet loss behavior, and real-world latency impacts.</p>
+            </li>
+            <li>
+                <a href="https://datatracker.ietf.org/doc/html/rfc9110" target="_blank" rel="noopener noreferrer">IETF RFC 9110: HTTP Semantics</a>
+                <p>Authoritative standard defining HTTP methods, status codes, content negotiation, and message semantics.</p>
+            </li>
+            <li>
+                <a href="https://datatracker.ietf.org/doc/html/rfc9114" target="_blank" rel="noopener noreferrer">IETF RFC 9114: HTTP/3 Specification</a>
+                <p>Official specification for mapping HTTP semantics onto QUIC frames, streams, and settings.</p>
+            </li>
+            <li>
+                <a href="https://web.dev/articles/performance-http2" target="_blank" rel="noopener noreferrer">web.dev: HTTP/2 Performance Guide</a>
+                <p>Covers binary framing, stream prioritization, HPACK header compression, and deployment considerations.</p>
+            </li>
+            <li>
+                <a href="https://web.dev/articles/security-overview" target="_blank" rel="noopener noreferrer">web.dev: Web Security &amp; HTTPS Fundamentals</a>
+                <p>Details how TLS encryption protects confidentiality, integrity, and server authentication across web traffic.</p>
+            </li>
+            <li>
+                <a href="https://ksuweb.github.io/IT3203/" target="_blank" rel="noopener noreferrer">KSU IT 3203 Course Website</a>
+                <p>Course reference hub covering web fundamentals, CSS layout, responsive design, and mobile web best practices.</p>
+            </li>
+            <li>
+                <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_design" target="_blank" rel="noopener noreferrer">MDN Web Docs: Responsive Web Design</a>
+                <p>Reference guide on fluid layouts, flexible media, viewport configuration, and CSS media queries.</p>
+            </li>
         </ul>
-    </div>
+    </main>
 
     <footer>
-        <p>IT 3203 Class Project | <a href="https://ksuweb.github.io/IT3203/" target="_blank" style="color: #64b5f6; text-decoration: underline;">Course Website</a></p>
+        <p>IT 3203 Class Project | <a href="https://ksuweb.github.io/IT3203/" target="_blank" rel="noopener noreferrer">Course Website</a></p>
     </footer>
 
+    <script src="script.js"></script>
 </body>
 </html>
