@@ -13,6 +13,11 @@
         <p>Core principles underlying modern web communications</p>
     </header>
 
+    <!-- Collapsible mobile navigation toggle button -->
+    <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Toggle navigation menu">
+        &#9776; Menu
+    </button>
+
     <nav id="main-nav">
         <a href="index.html" class="nav-link">Home</a>
         <a href="topic1.html" class="nav-link">Foundational Architecture</a>
@@ -23,22 +28,84 @@
         <a href="about.html" class="nav-link">About Me</a>
     </nav>
 
-    <div class="container">
+    <main class="container">
         <h2>Essential Technical Concepts</h2>
-        <ol>
-            <li><strong>Stateless Principle:</strong> Each request is completely independent; servers retain zero recollection of previous requests, maximizing scalability.</li>
-            <li><strong>State Management:</strong> Overcoming statelessness using browser cookies, URL parameters, and JSON Web Tokens (JWT).</li>
-            <li><strong>Protocol Stack:</strong> The hierarchical arrangement where HTTP sits on top of transport protocols like TCP or UDP/QUIC.</li>
-            <li><strong>Status Code Categories:</strong> Standardized numerical ranges (1xx, 2xx, 3xx, 4xx, 5xx) communicating request outcomes.</li>
-            <li><strong>Binary Framing Layer:</strong> Replaces plaintext messages in HTTP/2 with compact binary frames multiplexed over streams.</li>
-            <li><strong>Transport Layer Security (TLS):</strong> Encrypts web traffic within HTTPS to protect data against tampering and sniffing.</li>
-            <li><strong>Head-of-Line Blocking:</strong> A limitation in TCP where packet loss on one stream stalls subsequent data, resolved by QUIC/UDP streams.</li>
+        <ol class="resource-list">
+            <li>
+                <strong>Stateless Principle:</strong>
+                <p>Each HTTP request is completely independent; origin servers retain zero memory of prior requests, allowing load balancers to route traffic across any available server node.</p>
+            </li>
+            <li>
+                <strong>State Management Mechanisms:</strong>
+                <p>Applications preserve user sessions across stateless requests using browser cookies (<code>Set-Cookie</code>), JSON Web Tokens (JWT) in <code>Authorization</code> headers, and URL query parameters.</p>
+            </li>
+            <li>
+                <strong>Protocol Stack Placement:</strong>
+                <p>HTTP operates at the Application Layer, sitting above transport protocols (TCP in HTTP/1.1–2, UDP/QUIC in HTTP/3) and IP network routing.</p>
+            </li>
+            <li>
+                <strong>Status Code Categories:</strong>
+                <p>Standardized three-digit response codes communicate request outcomes across five classes: 1xx (Informational), 2xx (Success), 3xx (Redirection), 4xx (Client Error), and 5xx (Server Error).</p>
+            </li>
+            <li>
+                <strong>Binary Framing Layer:</strong>
+                <p>Replaces whitespace-delimited plaintext messages in HTTP/2 and HTTP/3 with compact binary frames multiplexed concurrently over logical streams.</p>
+            </li>
+            <li>
+                <strong>Transport Layer Security (TLS):</strong>
+                <p>Encrypts web traffic within HTTPS to guarantee confidentiality, message integrity, and cryptographic server authentication against eavesdropping or tampering.</p>
+            </li>
+            <li>
+                <strong>Head-of-Line (HoL) Blocking:</strong>
+                <p>A TCP limitation where a single dropped packet stalls delivery of all multiplexed HTTP/2 streams until retransmission completes—solved in HTTP/3 by independent QUIC streams over UDP.</p>
+            </li>
         </ol>
-    </div>
+
+        <h3>HTTP Status Code Reference</h3>
+        <div class="table-responsive">
+            <table class="content-table">
+                <thead>
+                    <tr>
+                        <th>Code Range</th>
+                        <th>Category</th>
+                        <th>Common Example</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>1xx</strong></td>
+                        <td>Informational</td>
+                        <td><code>101 Switching Protocols</code></td>
+                    </tr>
+                    <tr>
+                        <td><strong>2xx</strong></td>
+                        <td>Success</td>
+                        <td><code>200 OK</code>, <code>201 Created</code></td>
+                    </tr>
+                    <tr>
+                        <td><strong>3xx</strong></td>
+                        <td>Redirection</td>
+                        <td><code>301 Moved Permanently</code>, <code>304 Not Modified</code></td>
+                    </tr>
+                    <tr>
+                        <td><strong>4xx</strong></td>
+                        <td>Client Error</td>
+                        <td><code>400 Bad Request</code>, <code>404 Not Found</code></td>
+                    </tr>
+                    <tr>
+                        <td><strong>5xx</strong></td>
+                        <td>Server Error</td>
+                        <td><code>500 Internal Server Error</code>, <code>503 Service Unavailable</code></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
 
     <footer>
-        <p>IT 3203 Class Project | <a href="https://ksuweb.github.io/IT3203/" target="_blank" style="color: #64b5f6; text-decoration: underline;">Course Website</a></p>
+        <p>IT 3203 Class Project | <a href="https://ksuweb.github.io/IT3203/" target="_blank" rel="noopener noreferrer">Course Website</a></p>
     </footer>
 
+    <script src="script.js"></script>
 </body>
 </html>
