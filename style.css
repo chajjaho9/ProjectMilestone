@@ -134,6 +134,19 @@ img {
     padding: 18px;
     border-radius: 6px;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+/* Tactile tap response on touch screens */
+.card:active {
+    transform: scale(0.99);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Keyboard accessibility highlight */
+.card:focus-visible {
+    outline: 2px solid #3498db;
+    outline-offset: 2px;
 }
 
 .table-responsive {
@@ -340,6 +353,14 @@ footer {
 
 footer a {
     color: #64b5f6;
+}
+
+/* Hover reaction only on devices with fine hover capability (mouse/trackpad) */
+@media (hover: hover) and (pointer: fine) {
+    .card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+    }
 }
 
 /* Breakpoint 1: Tablet / Small Desktop (min-width: 768px) */
