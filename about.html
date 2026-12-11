@@ -13,6 +13,11 @@
         <p>Project background and developer profile</p>
     </header>
 
+    <!-- Collapsible mobile navigation toggle button -->
+    <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Toggle navigation menu">
+        &#9776; Menu
+    </button>
+
     <nav id="main-nav">
         <a href="index.html" class="nav-link">Home</a>
         <a href="topic1.html" class="nav-link">Foundational Architecture</a>
@@ -23,23 +28,24 @@
         <a href="about.html" class="nav-link">About Me</a>
     </nav>
 
-    <div class="container">
+    <main class="container">
         <h2>About Me</h2>
         <p><strong>Major:</strong> Information Technology | Kennesaw State University</p>
-        <p><strong>Introduction:</strong> Hello, my name is William Cha. I am currently majoring in Information Technology at Kennesaw State University. I recently trasnferred over from Georgia State University majoring in Computer Science. Outside of class, my hobbies are playing video games with my friends, and coaching for competitive Valorant players. My other hobbies include any peripherals related to computers, and building computer itself.</p>
-        <p><strong>Project Overview:</strong> This website was developed as part of IT 3203 (Web Development) Project Milestone 1. Utilizing the research done in Assignment 1, the website focuses on the topic of HTTP, and its history.</p>
+        <p><strong>Introduction:</strong> Hello, my name is William Cha. I am currently majoring in Information Technology at Kennesaw State University after transferring from Georgia State University. Outside of class, my hobbies include playing video games with friends, coaching competitive Valorant players, testing computer peripherals, and building custom PCs.</p>
+        <p><strong>Project Overview:</strong> This website was developed across IT 3203 (Web Development) Project Milestones 1 through 3. Building on initial research into the Hypertext Transfer Protocol (HTTP), Milestone 3 applies mobile-first responsive web design, media queries, touch-friendly form controls, and collapsible navigation across all seven pages.</p>
 
-        <h3>About Project</h3>
+        <h3>Technical Implementation Summary</h3>
         <ul>
-            <li>Frontend: HTML5, CSS3, JavaScript</li>
-            <li>Versioning & Hosting: Git, GitHub Pages</li>
-            <li>Development Tools: VS Code, Browser Developer Tools</li>
+            <li><strong>Frontend Stack:</strong> Semantic HTML5, mobile-first CSS3 (Flexbox, CSS Grid, and <code>@media</code> queries), and vanilla JavaScript.</li>
+            <li><strong>Responsive &amp; Mobile Practices:</strong> Viewport meta tag, collapsible mobile toggle menu, responsive table wrappers, and 44px+ touch targets.</li>
+            <li><strong>Versioning &amp; Hosting:</strong> Git, GitHub Pages, VS Code, and Browser Developer Tools.</li>
         </ul>
-    </div>
+    </main>
 
     <footer>
-        <p>This is a class project for IT 3203 Web Development. View the <a href="https://ksuweb.github.io/IT3203/" target="_blank" style="color: #64b5f6; text-decoration: underline;">KSU IT 3203 Course Website</a>.</p>
+        <p>This is a class project for IT 3203 Web Development. View the <a href="https://ksuweb.github.io/IT3203/" target="_blank" rel="noopener noreferrer">KSU IT 3203 Course Website</a>.</p>
     </footer>
 
+    <script src="script.js"></script>
 </body>
 </html>
